@@ -9,6 +9,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Objects;
 
+/**
+ * Clase abstracta que representa las características y comportamientos básicos 
+ * de un animal de la granja.
+ */
 public abstract class Animal {
 
     protected String codigo;
@@ -50,11 +54,22 @@ public abstract class Animal {
             this.peso = peso;
         }
     }
-
+    
+    /**
+     * Obtiene el código identificativo del animal.
+     * @return el código alfanumérico de 5 caracteres
+     */
+    //
     public String getCodigo() {
         return codigo;
     }
-
+    
+    /**
+     * Establece un nuevo código identificativo para el animal.
+     * @param codigo el nuevo código de 5 caracteres en minúsculas
+     * @throws IllegalArgumentException si el formato del código no es válido
+     */
+    //
     public void setCodigo(String codigo) {
         if (!codigo.matches("[0-9a-z]{5}")) {
             throw new IllegalArgumentException();
@@ -62,11 +77,22 @@ public abstract class Animal {
             this.codigo = codigo;
         }
     }
-
+    
+    /**
+     * Obtiene la fecha de nacimiento del animal.
+     * @return la fecha de nacimiento
+     */
+    //
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
-
+    
+    /**
+     * Establece una nueva fecha de nacimiento para el animal.
+     * @param fechaNacimiento la nueva fecha en formato "yyyy-MM-dd"
+     * @throws IllegalArgumentException si el formato de la fecha no es válido
+     */
+    //
     public void setFechaNacimiento(String fechaNacimiento) {
         LocalDate fecha;
 
@@ -78,11 +104,22 @@ public abstract class Animal {
 
         this.fechaNacimiento = fecha;
     }
-
+    
+    /**
+     * Obtiene el sexo del animal.
+     * @return 'M' si es hembra, 'H' si es macho
+     */
+    //
     public char getSexo() {
         return sexo;
     }
 
+    /**
+     * Establece el sexo del animal.
+     * @param sexo 'M' para hembra o 'H' para macho
+     * @throws IllegalArgumentException si el sexo indicado no es 'M' ni 'H'
+     */
+    //
     public void setSexo(char sexo) {
         if ((sexo != 'M' && sexo != 'H')) {
             throw new IllegalArgumentException();
@@ -90,11 +127,21 @@ public abstract class Animal {
             this.sexo = sexo;
         }
     }
-
+    
+    /**
+     * Obtiene el peso del animal.
+     * @return el peso en kilogramos
+     */
     public double getPeso() {
         return peso;
     }
-
+    
+    /**
+     * Establece el peso del animal.
+     * @param peso el nuevo peso en kilogramos, debe ser mayor que 0
+     * @throws IllegalArgumentException si el peso es menor o igual a 0
+     */
+    //
     public void setPeso(double peso) {
         if (peso <= 0) {
             throw new IllegalArgumentException();
@@ -103,6 +150,11 @@ public abstract class Animal {
         }
     }
 
+    /**
+     * Genera un código hash para el animal basado en sus atributos.
+     * @return el código hash generado
+     */
+    //
     @Override
     public int hashCode() {
         int hash = 3;
@@ -112,7 +164,13 @@ public abstract class Animal {
         hash = 19 * hash + (int) (Double.doubleToLongBits(this.peso) ^ (Double.doubleToLongBits(this.peso) >>> 32));
         return hash;
     }
-
+    
+    /**
+     * Compara este animal con otro objeto para verificar si son iguales.
+     * @param obj el objeto con el que se va a comparar
+     * @return true si son iguales en todos sus atributos, false en caso contrario
+     */
+    //
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -140,17 +198,41 @@ public abstract class Animal {
         return true;
     }
 
+    /**
+     * Devuelve una representación en formato cadena (String) de los datos del animal.
+     * @return cadena de texto con los valores de los atributos del animal
+     */
+    //
     @Override
     public String toString() {
         return "Animal{" + "codigo=" + codigo + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", peso=" + peso + '}';
     }
 
+    /**
+     * Reproduce el sonido característico del animal.
+     * @return una cadena con el sonido del animal
+     */
+    //
     public abstract String hacerSonido();
 
+    /**
+     * Representa la reacción del animal cuando se alegra.
+     * @return una cadena describiendo la reacción de alegría
+     */
+    //
     public abstract String alegrarse();
 
+    /**
+     * Representa la reacción del animal cuando se enfada o ataca.
+     * @return una cadena describiendo la reacción de enfado
+     */
+    //
     public abstract String enfadarse();
 
+    /**
+     * Indica el tipo de animal que es (ej. Perro, Gato).
+     * @return una cadena con el tipo de animal
+     */
     public abstract String queSoy();
 
 }
